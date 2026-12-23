@@ -11,11 +11,13 @@ dialog{padding:0;border:0;border-radius:24px;width:min(455px,93vw);max-height:88
 .stay{margin:15px 0;padding:14px 16px;background:#edf3e9;border-radius:16px;color:var(--pine)}.stay p{font-size:14px;line-height:1.65;margin:7px 0}.stay a{display:inline-block;font-size:14px;color:var(--pine);font-weight:650;padding:7px 0;margin-right:12px;text-underline-offset:4px}.pin[data-key=H].up span{right:0}
 #planSummary{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:4px}#planSummary:after{content:"›";font-size:19px;line-height:1}.choices button{font-size:14px;padding:3px} @media(max-width:365px){.choices button{font-size:12px}}</style></head>
 <body><header><div id="brand"></div><div class="tripname"><h1>深港漫游记</h1><small>SHENZHEN & HONG KONG</small></div><span class="range">2026.12.29 <i>—</i> 2027.01.01</span><div class="actions"><button id="listBtn">出行清单</button><button id="print" aria-label="打印攻略"></button></div></header>
-<main><aside><div class="intro"><nav aria-label="选择日期"></nav><div class="headline"><span id="day"></span><h2 id="title"></h2></div><div id="plans"><div class="choices" role="group" aria-label="选择轻松熊门店"><button data-plan="harbour">旺角鬆弛熊館</button><button data-plan="east">观塘 Sweet Lemons</button></div><button id="planSummary" aria-live="polite"></button></div><button id="tip"></button></div><section id="timeline" aria-label="当日时间线"></section></aside>
+<main><aside><div class="intro"><nav aria-label="选择日期"></nav><div class="headline"><span id="day"></span><h2 id="title"></h2></div><div id="plans"><div class="choices" role="group" aria-label="选择轻松熊门店"><button data-plan="thumb">Thumbs Up</button><button data-plan="harbour">旺角熊馆</button><button data-plan="east">Sweet Lemons</button></div><button id="planSummary" aria-live="polite"></button></div><button id="tip"></button></div><section id="timeline" aria-label="当日时间线"></section></aside>
 <section id="map" aria-label="可缩放的深港手绘路线示意图"><div id="stage"><svg id="canvas" viewBox="0 0 1000 860" width="100%" height="100%" stroke-linejoin="round" stroke-linecap="round"><g id="base"></g><g id="route"></g></svg><div id="pins"></div></div>
 <div class="mapTop"><button id="toggle" aria-pressed="true">当日路线</button><button id="expand" aria-label="展开地图"></button></div><div class="legend">手绘示意图 · 点击站点看详情</div>
 <div class="controls"><button id="plus" aria-label="放大地图">＋</button><button id="minus" aria-label="缩小地图">−</button><button id="center" aria-label="复位地图"></button></div></section>
 </main><dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog><article id="paper"></article><script>const refs={
+  "thumbHours":["Thumbs Up · 地址与营业时间","https://localhongkong.net/business/qing-song-xiong-zhuan-men-dian-kwun-tong"],
+  "thumbTel":["致电 Thumbs Up","tel:+85227592128"],
   "pass": [
     "移民局 · 签注种类",
     "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1559612/content.html"
@@ -812,6 +814,27 @@ const eastDay={...days[0],hint:"观塘 Sweet Lemons 未确认周二营业。仅�
     ]
   ]
 ],...days[0].stops.slice(10)]}
+
+const thumbDay={
+ ...days[0],
+ note:'出关先致电确认，16:15 离店去旺角',
+ hint:'12 月 29 日是周二。Local Hong Kong 列 Thumbs Up 每天 13:00–20:00 营业，未取得当天店方确认。13:50 西九龙过关后，先打 +852 2759 2128 核实营业和门牌，再逛两个公园。若临休，选「旺角熊馆」，15:00 从讯号山直接去旺角。观塘两家和旺角店三选一。若晚点，先缩短铜锣湾购物。20:45 到尖沙咀码头，21:00 乘 HK1，22:00 返深。班次以当天为准。行前向 12367 确认续签条件，查好夜间签注点，不保证当场办妥。',
+ links:'thumbTel thumbHours ticket mtr ferry hk1 port backup visa',
+ stops:days[0].stops.map(s=>[...s])
+}
+{
+ const s=thumbDay.stops
+ s[3][5]='先核对车次，按到站后约 35–40 分钟通关估算。出关后打 +852 2759 2128 问「今天下午三点四十分左右开门吗？还是开源道 55 号 A 座 618 室吗？」临时休息就切换到旺角熊馆。'
+ s[3][7]+=' thumbTel thumbHours'
+ s[3][9]='办两地手续 · 出站先确认熊店营业'
+ s[5][4]='从海防道过弥敦道，沿缅甸台上坡。看完讯号塔从原路下坡，在可停车处上车去观塘。'
+ s[6]=['15:40–16:15','Thumbs Up · 轻松熊专门店','bear','15:00 下坡＋打车上楼 · 预留 40 分钟','打车到观塘开源道 55 号开联工业中心 A 座，乘电梯到 6 楼 618 室。留 35 分钟看轻松熊公仔、挂件和日用品，16:10 开始结账。','Local Hong Kong 12 月 19 日更新的资料列每日 13:00–20:00。12 月 29 日周二预计营业，未获店方当日确认。出发前打 +852 2759 2128 核实，别按旧攻略去骆驼漆大厦。若当天休息，切换旺角熊馆。已到观塘可先问附近 Sweet Lemons 是否营业。','香港观塘开源道55号开联工业中心A座','thumbTel thumbHours callSweet','Q','开联工业中心 A 座 6 楼 618 室',[['观塘站','香港观塘站B2出口'],['备选 · Sweet Lemons','香港观塘开源道72号溢财中心']]]
+ Object.assign(s[7],{0:'16:55–17:10',3:'16:15 步行＋观塘线 · 预留 40 分钟',4:'下楼沿开源道往观塘站 B2 入口走，乘观塘线往黄埔，不用换车。在旺角站下车，跟朗豪坊指示走，上 5 楼 17 号铺。',5:'aeae 先试最想买的帽子或上衣。若乘车晚点，优先缩短无印良品，17:35 离开朗豪坊。',7:'mtr aeae'})
+ Object.assign(s[8],{0:'17:10–17:25',3:'17:10 扶梯上 6 楼'})
+ Object.assign(s[9],{0:'17:25–17:35',3:'17:25 扶梯上 7 楼',5:'只留 10 分钟，补货或搭通天扶梯二选一。17:35 下楼，走去新香园。'})
+ Object.assign(s[10],{0:'17:45–18:10',3:'17:35 步行 · 约 10 分钟',5:'蛋牛治配奶茶，或点猪手面。若等位超过 5 分钟就外带，进站前吃完。18:10 动身过海。'})
+ Object.assign(s[11],{0:'18:45–19:05',3:'18:10 荃湾线转港岛线 · 约 35 分钟',5:'先找目标款和尺码。若过海延误，白沙道和 Hollister 二选一。19:25 最迟离开铜锣湾，赶湾仔的天星小轮。'})
+}
 </script><script>const ink='#214b50',red='#f06443',navy='#26576a',white='#fffdf2',sea='#a2dee0',grass='#a9d392',yellow='#ffbf55'
 const g=(x,y,s,a,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+a+'</g>'
 const path=(d,c,b='none',w=1,e='')=>'<path d="'+d+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" '+e+'/>'
@@ -899,15 +922,20 @@ function lodging(){
 }
 spots.H=[547,218,'上梅林','up']
 const firstDay=days[0],routes=days.map(day=>day.stops.map(stop=>stop[8]))
-function showPlan(east){
-  days[0]=east?eastDay:firstDay
-  routes[0]=days[0].stops.map(stop=>stop[8])
-  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.plan==='east')===east)))
-  $('#planSummary').textContent=east?'Sweet Lemons 周二未确认营业，确认后再去':'W Plaza 3 楼 329 铺 · 15:30 逛轻松熊'
+const plans={
+ thumb:[thumbDay,'观塘 · 15:40 到店，常规营业 13:00–20:00','#thumbsup'],
+ harbour:[firstDay,'W Plaza 3 楼 329 铺 · 15:30 逛轻松熊','#mongkok'],
+ east:[eastDay,'观塘 Sweet Lemons 周二未确认营业，先询问','#sweet']
 }
-function choosePlan(east){
-  showPlan(east)
-  try{history.replaceState(null,'',east?'#sweet':'#mongkok')}catch{}
+function showPlan(key){
+  days[0]=plans[key][0]
+  routes[0]=days[0].stops.map(stop=>stop[8])
+  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plan===key)))
+  $('#planSummary').textContent=plans[key][1]
+}
+function choosePlan(key){
+  showPlan(key)
+  try{history.replaceState(null,'',plans[key][2])}catch{}
   render(0)
 }
 
@@ -919,7 +947,7 @@ groups={}
 $('#toggle').hidden=routes[d].length<2
 routes[d].forEach((code,i)=>{if(!groups[code])groups[code]=[];groups[code].push(i)})
 const region=(x,y,c,e)=>'<div class="region" style="left:'+x+'%;top:'+y+'%">'+c+'<small>'+e+'</small></div>'
-$('#pins').innerHTML=region(68,10,'深圳','SHENZHEN')+region(d===0&&days[0]===eastDay?85:88,d===0&&days[0]===eastDay?36:45,'香港','HONG KONG')+Object.keys(groups).map((k,i)=>{
+$('#pins').innerHTML=region(68,10,'深圳','SHENZHEN')+region(d===0&&days[0]!==firstDay?85:88,d===0&&days[0]!==firstDay?36:45,'香港','HONG KONG')+Object.keys(groups).map((k,i)=>{
 let [x,y,t,u]=spots[k]
 return '<button class="pin '+(u||'')+'" style="left:'+x/10+'%;top:'+y/8.6+'%" data-key="'+k+'" aria-label="'+t+'，查看行程"><b>'+(groups[k][0]+1)+'</b><span>'+t+'</span></button>'}).join('')
 let trail=''
@@ -989,18 +1017,18 @@ modal(name,'<h3>'+way+'</h3><p>'+go+'</p><p>'+what+'</p><div class="links"><a cl
 $('#detail').onclick=e=>{let b=e.target.closest('[data-stop]');if(b)stopAt(Number(b.dataset.stop))}
 $('#close').onclick=()=>{if(dlg.close)dlg.close();else{dlg.removeAttribute('open');mark(-1)}};dlg.onclose=()=>mark(-1)
 dlg.onclick=e=>{if(e.target===dlg)$('#close').click()}
-const tasks=['核对全季分店地址、寄存行李与深夜入住','向 12367 确认两次赴港签注安排，查两处夜间智能签注点','订 29 日和 30 日福田至香港西九龙车票，核对检票时间','确认湾仔至尖沙咀的天星小轮和 HK1 夜游班次','确认 29 日晚返深方案，准备皇岗油尖线备选','29 日返深后核对次日赴港签注已生效','确认乐园预约、演出时间和散场后的返深车票','31 日提前查询海岸城牛肉火锅等位情况','核对元旦 20:15 航班、航站楼和行李寄存','朗豪坊先查库存，5 楼 AEAE、6 楼 LOG-ON、7 楼无印良品','问清轻松熊门店 12 月 29 日周二的营业时间和现货','时代广场 PUMA 可选，先核实门店与楼层']
+const tasks=['核对全季分店地址、寄存行李与深夜入住','向 12367 确认两次赴港签注安排，查两处夜间智能签注点','订 29 日和 30 日福田至香港西九龙车票，核对检票时间','确认湾仔至尖沙咀的天星小轮和 HK1 夜游班次','确认 29 日晚返深方案，准备皇岗油尖线备选','29 日返深后核对次日赴港签注已生效','确认乐园预约、演出时间和散场后的返深车票','31 日提前查询海岸城牛肉火锅等位情况','核对元旦 20:15 航班、航站楼和行李寄存','朗豪坊先查库存，5 楼 AEAE、6 楼 LOG-ON、7 楼无印良品','先问 Thumbs Up 周二营业及门牌，电话 +852 2759 2128','时代广场 PUMA 可选，先核实门店与楼层']
 let checks=[];try{checks=JSON.parse(localStorage.bayTasksMeilin||'[]')}catch{}
 $('#listBtn').onclick=()=>{
-modal('出行清单',lodging()+tasks.map((t,i)=>'<label class="check"><input type="checkbox" '+(checks[i]?'checked':'')+'>'+t+'</label>').join('')+'<p class="hint">勾选保存在本机浏览器。车次与演出均为计划时间，未代订。手绘地图按片区分组，实际位置请用详情内的地图搜索核对。</p>'+links('bear askBear askSweet lemon ticket mtr ferry visa port backup hk1 park aeae camera muji sweet'),'','2026.12.29 — 2027.01.01')
+modal('出行清单',lodging()+tasks.map((t,i)=>'<label class="check"><input type="checkbox" '+(checks[i]?'checked':'')+'>'+t+'</label>').join('')+'<p class="hint">勾选保存在本机浏览器。车次与演出均为计划时间，未代订。手绘地图按片区分组，实际位置请用详情内的地图搜索核对。</p>'+links('thumbTel thumbHours bear askBear askSweet lemon ticket mtr ferry visa port backup hk1 park aeae camera muji sweet'),'','2026.12.29 — 2027.01.01')
 document.querySelectorAll('.check input').forEach((el,i)=>el.onchange=()=>{checks[i]=el.checked;try{localStorage.bayTasksMeilin=JSON.stringify(checks)}catch{}})
 }
-function paper(){ $('#paper').innerHTML=days.map((a,i)=>'<section><h2>'+a.date+' '+a.week+'　'+a.title+(i===0?(a===eastDay?' · 观塘 Sweet Lemons':' · 旺角鬆弛熊館'):'')+'</h2><p>'+a.hint+'</p>'+(a.blank?'<p>'+a.blank.join(' · ')+'</p>':'')+a.stops.map(s=>'<p><b>'+s[0]+'　'+s[1]+'　'+s[3]+'</b><br>'+s[4]+s[5]+'</p>').join('')+'</section>').join('')
+function paper(){ $('#paper').innerHTML=days.map((a,i)=>'<section><h2>'+a.date+' '+a.week+'　'+a.title+(i===0?(a===thumbDay?' · 观塘 Thumbs Up':a===eastDay?' · 观塘 Sweet Lemons':' · 旺角鬆弛熊館'):'')+'</h2><p>'+a.hint+'</p>'+(a.blank?'<p>'+a.blank.join(' · ')+'</p>':'')+a.stops.map(s=>'<p><b>'+s[0]+'　'+s[1]+'　'+s[3]+'</b><br>'+s[4]+s[5]+'</p>').join('')+'</section>').join('')
 }
 $('#print').onclick=()=>{paper();window.print()}
 window.addEventListener('beforeprint',paper)
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>choosePlan(b.dataset.plan==='east'))
-showPlan(location.hash==='#sweet')
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>choosePlan(b.dataset.plan))
+showPlan(Object.keys(plans).find(k=>plans[k][2]===location.hash)||'thumb')
 paper()
 render(0)
 </script></body></html>
