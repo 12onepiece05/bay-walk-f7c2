@@ -16,8 +16,14 @@ dialog{padding:0;border:0;border-radius:24px;width:min(455px,93vw);max-height:88
 <div class="mapTop"><button id="toggle" aria-pressed="true">当日路线</button><button id="expand" aria-label="展开地图"></button></div><div class="legend">手绘示意图 · 点击站点看详情</div>
 <div class="controls"><button id="plus" aria-label="放大地图">＋</button><button id="minus" aria-label="缩小地图">−</button><button id="center" aria-label="复位地图"></button></div></section>
 </main><dialog aria-labelledby="modalTitle"><button id="close" aria-label="关闭">×</button><div id="detail"></div></dialog><article id="paper"></article><script>const refs={
-  "thumbHours":["Thumbs Up · 地址与营业时间","https://localhongkong.net/business/qing-song-xiong-zhuan-men-dian-kwun-tong"],
-  "thumbTel":["致电 Thumbs Up","tel:+85227592128"],
+  "thumbHours": [
+    "Thumbs Up · 地址与营业时间",
+    "https://localhongkong.net/business/qing-song-xiong-zhuan-men-dian-kwun-tong"
+  ],
+  "thumbTel": [
+    "致电 Thumbs Up",
+    "tel:+85227592128"
+  ],
   "pass": [
     "移民局 · 签注种类",
     "https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1559612/content.html"
@@ -98,10 +104,6 @@ dialog{padding:0;border:0;border-radius:24px;width:min(455px,93vw);max-height:88
     "观塘店 · 地址与电话",
     "https://chiikawa.com.hk/sweetlemons/"
   ],
-  "aeae": [
-    "朗豪坊 · aeae",
-    "https://www.langhamplace.com.hk/zh-hk/shopping/653?ypos=0"
-  ],
   "ji": [
     "全季 · 上梅林地铁站店",
     "https://hotels.ctrip.com/hotels/135548589.html"
@@ -133,6 +135,50 @@ dialog{padding:0;border:0;border-radius:24px;width:min(455px,93vw);max-height:88
   "callSweet": [
     "致电观塘店",
     "tel:+85227720773"
+  ],
+  "lulu": [
+    "lululemon · 希慎广场",
+    "https://www.lululemon.com.hk/zh-hk/stores?storeId=40022"
+  ],
+  "hysan": [
+    "希慎广场 · 到达指引",
+    "https://www.leegardens.com.hk/getting-here.aspx?lang=zh-CN"
+  ],
+  "donki": [
+    "DONKI · 门店时间",
+    "https://www.dondondonki.com/hk/"
+  ],
+  "hill": [
+    "港铁 · 讯号山交通",
+    "https://www.mtr.com.hk/ch/customer/main/discover-tst-ets.html"
+  ],
+  "lo": [
+    "红磡站 · 末班车",
+    "https://www.mtr.com.hk/ch/customer/services/service_hours_search.php?query_type=search&station=64"
+  ],
+  "crossing": [
+    "入境处 · 口岸时间",
+    "https://www.immd.gov.hk/hkt/contactus/control_points.html"
+  ],
+  "permit": [
+    "罗湖 · 南湖签注点资料",
+    "https://m.bendibao.com/wangdian/dian/5425125.shtm"
+  ],
+  "market": [
+    "紫荆城 · 高德地图",
+    "https://gaode.com/place/B02F300988"
+  ],
+  "marketTel": [
+    "致电紫荆城",
+    "tel:075583228803"
+  ],
+  "sz": [
+    "深圳交通局 · 地铁线路",
+    "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/dt/ywxx/dtxlxx/content/post_11086812.html"
+  ],
+  "t3": [
+    "深圳机场 · 地铁接驳",
+    "https://www.szairport.com/szairport/ditie/zlm_tt.shtml"
   ]
 }
 const days=[
@@ -141,9 +187,9 @@ const days=[
     "short": "香港漫游",
     "date": "12.29",
     "week": "周二",
-    "note": "周二先核对店休，20:45 到码头等 HK1",
-    "hint": "12 月 29 日是周二。旺角鬆弛熊館的商户目录列周二 13:30–22:00，店方未确认当天安排。观塘 Sweet Lemons 以往公布的时段不含周二，收到开门确认再切换。13:00 左右从深圳福田站出发，按 13:50 在西九龙出关估算。延误时先缩短铜锣湾购物和海滨散步。20:45 前到尖沙咀码头，目标 21:00 的 HK1。班次以当天为准，22:00 优先返深续签。只余一次签注时，先问 12367 并查好两处夜间签注点，无法保证当场签发。",
-    "links": "bear hours askBear askSweet ticket mtr ferry hk1 port backup visa",
+    "note": "19:30 离开名珠城，20:45 到码头",
+    "hint": "旺角鬆弛熊館周二营业时间只查到第三方资料，先问店方。以 13:00 左右高铁、13:50 出关估算。两个公园以短走为主。若晚 15 分钟，先跳过无印良品。若晚 30 分钟，缩短朗豪坊，保留铜锣湾两店。19:30 离开 DONKI，20:45 在尖沙咀码头候车。夜游后经红磡转罗湖，避免赶末班。出发前向 12367 确认续签条件和夜间网点，当晚签发无法保证。",
+    "links": "ticket mtr lulu donki ferry hk1 lo crossing visa backup",
     "stops": [
       [
         "10:00–10:45",
@@ -175,11 +221,11 @@ const days=[
         "12:30–13:00",
         "福田高铁站",
         "rail",
-        "11:55 上梅林打车 · 预留 35 分钟",
-        "导航选福田站高铁进站口。打车按 15–25 分钟估算，另留找入口的时间。进站后按铁路指引安检、候车。",
-        "若路面拥堵，上梅林站坐 4 号线往福田口岸方向，市民中心站换 2 号线往赤湾方向，坐一站到福田站。注意不要坐到福田口岸站。",
+        "11:55 地铁 4 → 3 号线 · 预留 35 分钟",
+        "上梅林站坐 4 号线往福田口岸方向，过莲花北到少年宫，换 3 号线往福保方向，坐一站到福田站。",
+        "按「高铁」指引步行到进站口，留 30 分钟安检和候车。车票选深圳福田至香港西九龙，别去福田口岸。",
         "深圳福田高铁站",
-        "rail ticket mtr",
+        "sz ticket rail",
         "F",
         "到高铁站后留 30 分钟安检候车",
         []
@@ -216,23 +262,23 @@ const days=[
         ]
       ],
       [
-        "14:40–15:00",
+        "14:40–14:55",
         "讯号山花园",
         "tower",
         "14:25 过弥敦道步行 · 约 15 分钟",
-        "从海防道往东走，过弥敦道后沿缅甸台上坡。回程从原路下山，往尖沙咀站走。",
+        "从海防道过弥敦道，沿缅甸台上坡。看完塔原路下山，去观塘走尖东站 P3 口，直奔旺角则走尖沙咀站 D2 口。",
         "红砖讯号塔和树隙里的海景是这一站的重点。花园与塔内开放时间不同，下午这段看塔外观，不等登塔。",
         "香港尖沙咀缅甸台讯号山花园",
-        "",
+        "hill",
         "K",
         "看红砖讯号塔外观与海景",
         []
       ],
       [
-        "15:30–16:05",
+        "15:25–16:00",
         "轻松熊 · 旺角鬆弛熊館",
         "bear",
-        "15:00 下坡＋荃湾线 · 约 30 分钟",
+        "14:55 步行＋荃湾线 · 约 30 分钟",
         "尖沙咀站坐荃湾线往荃湾，经过佐敦、油麻地到旺角。去弥敦道 608 号 W Plaza，按店方官网找 3 楼 329 号铺。",
         "Shopping街列周二 13:30–22:00，但铺号与官网不一致，时间仅作参考。店方未确认 12 月 29 日营业。出发前可用 WhatsApp +852 6012 8324 问店休与现货。若临时休息，到朗豪坊 LOG-ON 询问 San-X 商品，库存未确认。",
         "香港旺角弥敦道608号W Plaza",
@@ -247,38 +293,25 @@ const days=[
         ]
       ],
       [
-        "16:15–16:35",
-        "朗豪坊 · AEAE",
-        "cap",
-        "16:05 步行 · 约 10 分钟",
-        "从 W Plaza 步行到亚皆老街 8 号朗豪坊，上 5 楼 17 号铺，认准小写店标 aeae。",
-        "先试棒球帽或上衣，再去 6 楼。若买轻松熊花得久，缩短试衣时间。",
-        "香港旺角朗豪坊5楼17号铺aeae",
-        "aeae",
-        "M",
-        "5 楼 17 号铺 · 试帽子和上衣",
-        []
-      ],
-      [
-        "16:35–17:00",
-        "LOG-ON · 找胶片机",
+        "16:10–16:45",
+        "朗豪坊 · LOG-ON",
         "camera",
-        "16:35 扶梯上 6 楼",
-        "到朗豪坊 6 楼 01、23 号铺，直接问店员胶片机和胶卷在哪个区域。",
+        "16:00 步行 · 约 10 分钟",
+        "从 W Plaza 步行到亚皆老街 8 号朗豪坊，直上 6 楼 01、23 号铺看胶片机。",
         "出发前可致电 +852 2625 9025 问库存。看好机型、适用胶卷和电池，缺货就去楼上，不跨区找货。",
         "香港旺角朗豪坊 LOG-ON",
-        "camera",
+        "camera mtr",
         "M",
         "6 楼 01、23 号铺 · 先问库存",
         []
       ],
       [
-        "17:00–17:20",
+        "16:45–17:20",
         "无印良品与通天扶梯",
         "shop",
-        "17:00 扶梯上 7 楼",
+        "16:45 扶梯上 7 楼",
         "无印良品在 7 楼 08–12 号铺。买完目标商品，时间允许就上 8 楼搭长扶梯下到 4 楼，从高处看中庭。",
-        "17:20 下楼，步行去新香园。若晚了，无印良品和通天扶梯二选一。",
+        "补货后搭通天扶梯，17:20 前离开。提前逛完可早些去新香园，把时间留给铜锣湾。",
         "香港旺角朗豪坊无印良品",
         "muji",
         "M",
@@ -296,7 +329,7 @@ const days=[
         "tea",
         "17:20 步行 · 约 10 分钟",
         "从朗豪坊走到花园街 3–5 号鸿威大厦地下 7 号铺，认准旺角店。",
-        "招牌蛋牛治配奶茶，想吃饱一点可选猪手面。若排队过长就外带，吃完再进地铁。",
+        "蛋牛治配奶茶，或点猪手面。若等位超过 5 分钟改快餐或外带，进站前吃完。18:00 出发去铜锣湾。",
         "香港旺角花园街3-5号鸿威大厦新香园",
         "snack",
         "M",
@@ -304,60 +337,64 @@ const days=[
         []
       ],
       [
-        "18:35–19:05",
-        "希慎广场 · Hollister",
+        "18:35–19:00",
+        "希慎广场 · lululemon",
         "shop",
-        "18:00 荃湾线转港岛线 · 约 35 分钟",
-        "步行到旺角站，乘荃湾线往中环，在金钟转港岛线往柴湾。到铜锣湾站后跟指引进希慎广场。",
-        "先试 Hollister 的目标款和尺码。若到得晚，先选最想试的一件，再留时间走白沙道。",
-        "香港铜锣湾希慎广场Hollister",
-        "hollister mtr",
+        "18:00 旺角 → 金钟 → 铜锣湾 · 港铁 35 分钟",
+        "旺角站乘荃湾线往中环，在金钟换港岛线往柴湾。铜锣湾站 F2 口进希慎广场，1 楼 104–105 号铺。",
+        "门店列周二 10:00–22:00，电话 +852 2623 6151。留 25 分钟试穿结账。若还想逛白沙道或 Hollister，只在提前到达时选一处。",
+        "香港铜锣湾希慎广场lululemon",
+        "lulu hysan mtr hollister",
         "B",
-        "先试目标款，再走去白沙道",
-        []
-      ],
-      [
-        "19:10–19:25",
-        "白沙道 · 逛街",
-        "shop",
-        "19:05 步行 · 约 5 分钟",
-        "从希慎广场往利园山道和白沙道走。挑一两间街边店，之后直接去湾仔码头。",
-        "想看 PUMA 可用时代广场替换白沙道，先核实店铺位置。19:25 出发，晚了优先坐船。",
-        "香港铜锣湾白沙道",
-        "",
-        "B",
-        "街边小店 · 时代广场可替换",
+        "F2 口 · 1 楼 104–105 号铺",
         [
           [
-            "时代广场",
-            "香港铜锣湾时代广场"
+            "白沙道 · 有余裕再去",
+            "香港铜锣湾白沙道"
+          ],
+          [
+            "Hollister · 可选",
+            "香港希慎广场Hollister"
           ]
         ]
       ],
       [
-        "19:25–19:50",
-        "湾仔渡轮码头",
-        "bridge",
-        "19:25 打车或步行 · 预留 25 分钟",
-        "从白沙道附近打车到湾仔渡轮码头。塞车时可沿告士打道一带的行人通道向会展站方向走，再循渡轮标志到码头。",
-        "前往尖沙咀方向的天星小轮。先看下一班时间，若延误就缩短下船后的散步。",
-        "香港湾仔渡轮码头",
-        "ferry",
-        "R",
-        "到湾仔坐船，直接过海到尖沙咀",
+        "19:10–19:30",
+        "名珠城 · DON DON DONKI",
+        "groceries",
+        "19:00 步行 · 预留 10 分钟",
+        "出希慎广场，按行人过路指示往百德新街。目标是百德新街 22–36 号名珠城 1–4 楼，和希慎广场分属两栋楼。",
+        "官方列为 24 小时营业。只挑清单里的零食、日用品，19:20 左右开始排队结账。若 19:45 仍在店内，港岛线到金钟换荃湾线直达尖沙咀，舍弃小轮，先保住夜游和返深。",
+        "香港铜锣湾名珠城DON DON DONKI",
+        "donki mtr",
+        "B",
+        "百德新街 · 预留排队结账时间",
         []
       ],
       [
-        "19:50–20:15",
+        "19:30–20:00",
+        "中环 7 号码头",
+        "bridge",
+        "19:30 铜锣湾 → 中环 · 港铁＋步行 30 分钟",
+        "回铜锣湾站，坐港岛线往坚尼地城，经过湾仔、金钟到中环。跟随中环码头方向指示，沿行人天桥走到 7 号码头。",
+        "预留约 15 分钟从车站走到船边。找往尖沙咀的天星小轮，晚到就缩短海边步行。",
+        "香港中环七号码头",
+        "mtr ferry",
+        "C",
+        "港岛线 3 站 · 天桥步行到码头",
+        []
+      ],
+      [
+        "20:00–20:20",
         "天星小轮 · 夜渡维港",
         "ferry",
-        "19:50 候船＋乘船 · 预留 25 分钟",
-        "从湾仔码头坐天星小轮往尖沙咀。预计时间包括候船及上下船，以当晚班次为准。",
-        "靠窗看会展中心和港岛灯火。下船后认清 HK1 上车点，再沿钟楼向东走。",
-        "香港湾仔渡轮码头",
+        "20:00 候船＋乘船 · 预留 20 分钟",
+        "中环 7 号码头上船，坐往尖沙咀的航线。此段含候船和上下船，实际以现场班次为准。",
+        "回望中环天际线和水面灯影。抵岸后先找到 HK1 夜游站牌，再决定走多远。",
+        "香港中环七号码头",
         "ferry",
         "K",
-        "湾仔 → 尖沙咀 · 船上看维港灯光",
+        "中环 → 尖沙咀 · 船上看维港",
         [
           [
             "下船处",
@@ -366,20 +403,20 @@ const days=[
         ]
       ],
       [
-        "20:15–20:45",
-        "星光大道 · 维港夜景",
+        "20:20–20:45",
+        "尖沙咀海滨 · 维港夜景",
         "night",
-        "20:15 海滨步行 · 含往返 30 分钟",
-        "从钟楼沿文化中心海旁向东，往星光大道西端走。从岸上拍港岛全景，时间够再找明星手印。",
-        "20:30 就折返，20:45 到尖沙咀码头巴士总站排队。下船晚就留在钟楼附近，不必走完全程。",
-        "香港尖沙咀星光大道",
+        "20:20 海滨步行 · 往返最多 25 分钟",
+        "从钟楼沿文化中心海旁向星光大道方向走。20:30 折返，20:45 到尖沙咀码头巴士总站。",
+        "时间只够看近岸一段。若下船已过 20:30，留在钟楼旁拍夜景，直接去排队。",
+        "香港尖沙咀钟楼",
         "",
         "K",
-        "20:30 折返 · 预留排队时间",
+        "钟楼看夜景 · 星光大道方向短走",
         [
           [
-            "钟楼",
-            "香港尖沙咀钟楼"
+            "海滨方向",
+            "香港星光大道"
           ]
         ]
       ],
@@ -389,7 +426,7 @@ const days=[
         "bus",
         "20:45 尖沙咀码头排队 · 预留 15 分钟",
         "回尖沙咀码头巴士总站找九巴 HK1 夜游站牌。目标 21:00 班次，发车和回程时间以当天公布及路况为准。",
-        "目标 21:00 夜游班次，上层看油麻地、弥敦道和旺角的灯光。油麻地安排在车上看，不另下车。上车前确认班表和预计回程时间，若错过就先返深。",
+        "坐上层看油麻地、弥敦道和旺角沿街灯光。预留约一小时，实际车程受路况影响。若未能上 21:00 班次，直接去尖东站，不等下一班。",
         "香港尖沙咀码头巴士总站",
         "hk1",
         "K",
@@ -402,42 +439,59 @@ const days=[
         ]
       ],
       [
-        "23:00–23:30",
-        "深圳湾口岸 · 过关",
-        "bridge",
-        "22:00 返深 · 约 50–70 分钟",
-        "只有已确认班次和上车点、能及时到口岸才乘跨境巴士，否则下车即打香港市区的士到深圳湾口岸。常规旅检午夜截止，进场道路通常提前约 30 分钟封闭。",
-        "若未确认晚班车，或预计无法在 23:15 前到达深圳湾，尽早改走 24 小时皇岗。先查当晚油尖线，再打车到柯士甸道过境巴士总站，按现场指引乘车。到深圳后就近找签注点。",
-        "深圳湾口岸",
-        "port backup bus",
-        "P",
-        "22:00 离开，延误改走皇岗",
+        "22:00–23:15",
+        "尖东经红磡 → 罗湖",
+        "rail",
+        "22:00 步行＋屯马线转东铁线 · 约 75 分钟",
+        "下车后沿梳士巴利道往尖东站走，预留 15–20 分钟。屯马线往乌溪沙，1 站到红磡，换东铁线，认准「罗湖」终点。争取 22:35 前从红磡开出。",
+        "红磡往罗湖常规末班 23:07，罗湖通常午夜关闭。夜游若严重晚点，离开尖沙咀前看港铁预计抵达时间。若预计 23:30 后才到口岸，优先查柯士甸道过境巴士总站往 24 小时皇岗的油尖线。",
+        "香港港铁尖东站",
+        "mtr lo crossing backup",
+        "K",
+        "先步行到尖东站 · 红磡只坐罗湖车",
         [
           [
-            "皇岗油尖线上车点",
+            "换乘",
+            "香港红磡站"
+          ],
+          [
+            "延误备选",
             "香港柯士甸道过境巴士总站"
           ]
         ]
       ],
       [
-        "23:45–次日 00:15",
-        "智能签注服务点",
+        "23:15–23:40",
+        "罗湖口岸 · 过关",
+        "bridge",
+        "23:15 下车步行 · 预留 25 分钟",
+        "随人流办理香港出境及内地入境。过关排队可能更久，办完后先找能用的签注机。",
+        "12 月 29 日按常规通关时间规划。跨年夜的延时安排不适用于今晚。",
+        "深圳罗湖口岸",
+        "crossing visa",
+        "L",
+        "通关后先办签注",
+        []
+      ],
+      [
+        "23:55–次日 00:20",
+        "罗湖 · 智能签注点",
         "pass",
-        "23:30 打车 · 预留 15 分钟",
-        "太古城巡区警务室仅作候选。在「深圳公安」公众号依次打开警民互动、便民互动、警务电子地图、出入境智能签注点，按当晚开放时段导航。",
-        "预先检查证件剩余有效期是否超过 110 天。办完核对签注有效期和次数，若失败咨询 12367。未获有效签注，次日不能按计划赴港。",
-        "深圳宝能太古城北区 太古城巡区警务室",
-        "visa again pass",
-        "P",
-        "跨午夜也要先核对新签注",
+        "23:40 出口岸后打车 · 约 15 分钟",
+        "候选为沿河南路 1122 号南湖街道便民服务中心。出发前通过「深圳公安」警务电子地图查验设备、开放时间及备用点，按实时位置导航。",
+        "若仅剩一次签注，先向 12367 确认本人能否当晚再签。自助受理不保证即时签发，核对签注生效日期和次数后再走。未有有效签注，次日不能按原计划赴港。",
+        "深圳市罗湖区沿河南路1122号南湖街道便民服务中心",
+        "visa permit again pass",
+        "L",
+        "候选点 · 请提前确认设备可用",
         []
       ],
       [
         "次日 00:50 左右",
         "上梅林全季 · 休息",
         "hotel",
-        "00:15 打车 · 约 35 分钟",
-        "办妥签注后回上梅林全季。按从太古城一带打车估算，走皇岗则按实际办证地点调整。",
+        "00:20 打车 · 约 30 分钟",
+        "签注办妥再从罗湖回上梅林全季。时间按办理进度调整，若改走皇岗，请按实际位置重新导航。",
         "睡前收好通行证、购票证件和乐园预约凭证。按次日车票时间定好闹钟。",
         "全季酒店（深圳上梅林地铁站店）",
         "ji",
@@ -453,8 +507,8 @@ const days=[
     "date": "12.30",
     "week": "周三",
     "note": "看烟花，建议提前 60–90 分钟到城堡前",
-    "hint": "入园后自由游玩。当天先看乐园 App 的开演时间，再倒推 60–90 分钟去城堡前找位置。若 20:30 开演，建议 19:00–19:30 到。若 21:00 开演，建议 19:30–20:00 到。返程按 21:00 散场举例，实际请按演出结束时间和车票调整。",
-    "links": "ticket mtr park r33 port backup",
+    "hint": "入园后自由游玩。当天先看乐园 App 的开演时间，再倒推 60–90 分钟去城堡前找位置。若 20:30 开演，建议 19:00–19:30 到。若 21:00 开演，建议 19:30–20:00 到。返程以 21:00 散场、21:25 前乘上迪士尼线为例。先核对港铁行程及当晚返程车，晚场另备已确认班次的跨境巴士。",
+    "links": "park mtr lo crossing r33 port backup",
     "stops": [
       [
         "06:55",
@@ -473,11 +527,11 @@ const days=[
         "07:30–08:00",
         "福田高铁站",
         "rail",
-        "06:55 上梅林打车 · 预留 35 分钟",
-        "导航选福田站高铁进站口。打车按 15–25 分钟估算，另留找入口的时间。进站后按铁路指引安检、候车。",
-        "若路面拥堵，上梅林站坐 4 号线往福田口岸方向，市民中心站换 2 号线往赤湾方向，坐一站到福田站。注意不要坐到福田口岸站。",
+        "06:55 地铁 4 → 3 号线 · 预留 35 分钟",
+        "上梅林站坐 4 号线往福田口岸方向，过莲花北到少年宫，换 3 号线往福保方向，坐一站到福田站。",
+        "按「高铁」指引步行到进站口，留 30 分钟安检和候车。车票选深圳福田至香港西九龙，别去福田口岸。",
         "深圳福田高铁站",
-        "rail ticket mtr",
+        "sz ticket rail",
         "F",
         "到高铁站后留 30 分钟安检候车",
         []
@@ -561,47 +615,73 @@ const days=[
         []
       ],
       [
-        "约 21:00–21:30",
-        "乐园巴士站 · 返深",
-        "bus",
-        "散场后步行＋候车 · 预留 30 分钟",
-        "方案 A ｜提前订妥直达深圳湾口岸的跨境巴士。以 21:00 散场、21:30 发车为例，目标 21:20 前找到站位。若演出较晚，订车时请留足散场和签到时间。",
-        "方案 B ｜核对 R33 到屯门公园一带的班次和下车站，再查屯门市中心转 B3X 的站位和尾班。乐园公布的平日晚班有一班在闭园后 60 分钟才开，不能假定 21:20 有车。接不上就优先询问的士。",
-        "香港迪士尼乐园公共运输交汇处",
-        "r33 b3x port",
+        "21:00–21:25",
+        "乐园出发 · 迪士尼站",
+        "rail",
+        "散场后步行＋候车 · 预留 25 分钟",
+        "以 21:00 散场举例。先查港铁预计到罗湖时间，闭园人多，尽量在 21:25 前上车。",
+        "若预计 23:30 后才到罗湖，优先选已确认、能在截止前到达深圳湾的直达巴士。R33 转 B3X 须核对散场班次，太晚需另查皇岗交通。",
+        "香港迪士尼站",
+        "mtr park port backup r33 b3x",
         "D",
-        "A 直达深圳湾 · B 屯门换乘",
+        "演出晚时，按末班和口岸时间调整",
         [
           [
-            "屯门换乘区",
-            "香港屯门市中心巴士总站"
+            "备选巴士",
+            "香港迪士尼乐园公共运输交汇处"
           ]
         ]
       ],
       [
-        "22:20–22:50",
-        "深圳湾口岸 · 返深",
-        "bridge",
-        "21:30 直达巴士 · 约 50 分钟",
-        "按方案 A 估算。若转乘 R33 和 B3X，另按实际过关时间加上打车回上梅林的车程。",
-        "入场道路可能约 23:30 封闭。若预计无法在 23:15 前到达深圳湾，尽早安排走皇岗的交通，先确认当晚班次和上车点。",
-        "深圳湾口岸",
-        "port backup",
-        "P",
-        "直达车到站后预留 30 分钟通关",
+        "21:25–22:05",
+        "欣澳 → 南昌",
+        "rail",
+        "21:25 迪士尼线转东涌线 · 约 40 分钟",
+        "迪士尼线一站到欣澳，换东涌线往香港，经过青衣、荔景后在南昌下车。",
+        "在南昌站内按屯马线指引走，下一段往乌溪沙方向。",
+        "香港南昌站",
+        "mtr",
+        "N",
+        "欣澳换东涌线往香港，南昌下车",
         []
       ],
       [
-        "23:25 左右",
+        "22:05–23:15",
+        "南昌经红磡 → 罗湖",
+        "rail",
+        "22:05 屯马线转东铁线 · 预留 70 分钟",
+        "南昌往乌溪沙，经柯士甸、尖东到红磡。换东铁线往罗湖，目标 22:35 前上车。",
+        "红磡往罗湖常规末班 23:07。出发前重查当晚时间，不要乘落马洲或只到上水的列车。",
+        "香港红磡站",
+        "lo crossing mtr",
+        "L",
+        "红磡站内换乘，认准罗湖",
+        []
+      ],
+      [
+        "23:15–23:40",
+        "罗湖口岸 · 过关",
+        "bridge",
+        "23:15 下车步行 · 预留 25 分钟",
+        "随指引办理两地手续，排队时间依散场人流而定。",
+        "12 月 30 日也按常规午夜截止安排。若改乘直通巴士，在深圳湾过关。",
+        "深圳罗湖口岸",
+        "crossing visa",
+        "L",
+        "通关后先办签注",
+        []
+      ],
+      [
+        "次日 00:10 左右",
         "上梅林全季 · 休息",
         "hotel",
-        "22:50 打车 · 约 35 分钟",
-        "从深圳湾口岸打车回上梅林全季，抵达时间按实际路况调整。",
-        "次日上午 09:00 出发，今晚早点休息。",
+        "23:40 打车 · 预留 30 分钟",
+        "过关后打车回上梅林全季，若改走深圳湾则按实际过关时间调整。",
+        "次日 09:00 出门，今晚尽早休息。",
         "全季酒店（深圳上梅林地铁站店）",
         "ji",
         "H",
-        "直达车方案预计 23:25 到店",
+        "晚场散场时间不同，到店时间相应调整",
         []
       ]
     ]
@@ -727,70 +807,123 @@ const days=[
     ]
   },
   {
-    "title": "元旦 · 行程待定",
-    "short": "自由安排",
+    "title": "元旦 · 紫荆城与返程",
+    "short": "紫荆城",
     "date": "01.01",
     "week": "周五",
-    "note": "20:15 起飞，建议 18:30–19:00 到 T3",
-    "hint": "白天行程留白。行李可先寄存在全季前台，取行李和去机场的时间等目的地确定后再安排。",
-    "links": "",
+    "note": "15:20 离开华强北，16:30 从酒店去机场",
+    "hint": "元旦先电话确认市场和目标档口是否营业。轻装出门，行李寄存在上梅林全季。按国内航班估算，17:50 左右到 T3，20:15 起飞。航站楼与值机截止时间以机票和航司通知为准。",
+    "links": "marketTel market sz t3",
     "stops": [
       [
-        "20:15 起飞",
+        "09:30–10:00",
+        "上梅林全季 · 退房寄存",
+        "hotel",
+        "09:30 前台办理",
+        "行李寄存前台，保存领取凭证。先打 0755-83228803 询问紫荆城当天营业情况。",
+        "未查到 2027 年元旦统一营业公告，各档口可能单独放假。若休市，华强北时段留作自由活动，取行李时间不变。",
+        "全季酒店（深圳上梅林地铁站店）",
+        "ji marketTel",
+        "H",
+        "先确认元旦开档，再出发",
+        []
+      ],
+      [
+        "10:40–12:30",
+        "紫荆城食品交易中心",
+        "groceries",
+        "10:00 地铁 4 → 2 号线 · 预留 40 分钟",
+        "上梅林站乘 4 号线往福田口岸，在市民中心换 2 号线往莲塘方向。到华强北站从 B 口出，步行约 380 米到振兴路与华发北路交叉口。",
+        "先看进口零食、巧克力和饼干，问清能否单买、起批量及保质期。大包装先记档口，午饭后再集中取货。",
+        "深圳市福田区紫荆城食品交易中心",
+        "market marketTel sz",
+        "Z",
+        "华强北站 B 口 · 约 380 米",
+        [
+          [
+            "地铁口",
+            "深圳华强北地铁站B口"
+          ]
+        ]
+      ],
+      [
+        "12:30–15:20",
+        "华强北 · 午餐和自由时间",
+        "tea",
+        "12:30 步行 · 就近用餐",
+        "附近自由午餐，下午可以补买零食或坐下来休息，不再跨区。",
+        "收好购物袋，15:20 开始往地铁站走。若买得多，可提前回酒店整理行李。",
+        "深圳华强北步行街",
+        "",
+        "Z",
+        "15:20 动身回酒店",
+        []
+      ],
+      [
+        "16:00–16:30",
+        "回全季取行李",
+        "hotel",
+        "15:20 地铁 2 → 4 号线 · 预留 40 分钟",
+        "华强北站乘 2 号线往赤湾，在市民中心换 4 号线往牛湖，到上梅林站，步行回酒店。",
+        "取行李并整理采购品，核对航班和行李额。16:30 离开酒店，节日留足换乘时间。",
+        "全季酒店（深圳上梅林地铁站店）",
+        "ji sz",
+        "H",
+        "整理采购品，核对航班",
+        []
+      ],
+      [
+        "17:50 左右",
         "深圳宝安机场 T3",
         "plane",
-        "到达目标 · 18:30–19:00",
-        "元旦暂时只确定返程航班。白天的游玩、用餐和交通都待定。",
-        "行李可先寄存在全季前台，之后按当天去向决定何时取回。核对机票上的航站楼、值机和登机截止时间，按航司要求预留时间。",
+        "16:30 地铁 9 → 11 号线 · 预留 80 分钟",
+        "上梅林乘 9 号线往前湾，在车公庙换 11 号线往碧头，乘至「机场」站。按航站楼标志前往 T3 出发层。",
+        "车公庙换乘和机场站内步行都已留时间。认准「机场」站，避免坐到「机场北」。先值机托运，再过安检。",
         "深圳宝安国际机场T3航站楼",
-        "",
+        "t3 sz",
         "A",
-        "建议 18:30–19:00 抵达 T3",
+        "到达目标 · 预留约 2 小时 25 分钟",
+        []
+      ],
+      [
+        "20:15 起飞",
+        "返程航班",
+        "plane",
+        "值机安检后步行至登机口",
+        "以登机牌上的登机时间和登机口为准，留意机场屏幕更新。",
+        "如为国际或地区航班，或航司要求更早到达，取行李和出发时间一起前移。",
+        "深圳宝安国际机场T3航站楼",
+        "t3",
+        "A",
+        "起飞时间以航司通知为准",
         []
       ]
-    ],
-    "blank": [
-      "白天自由安排",
-      "行李可寄存在全季前台，取行李和去机场的时间待定。"
     ]
   }
 ]
-const eastDay={...days[0],hint:"观塘 Sweet Lemons 未确认周二营业。仅在店方确定 15:40 能进店时选此路线。13:00 左右从深圳福田站出发，按 13:50 在西九龙出关估算。延误时先缩短铜锣湾购物和海滨散步。20:45 前到尖沙咀码头，目标 21:00 的 HK1。班次以当天为准，22:00 优先返深续签。只余一次签注时，先问 12367 并查好两处夜间签注点，无法保证当场签发。",stops:[...days[0].stops.slice(0,6),...[
+const eastDay={...days[0],links:"askSweet "+days[0].links,hint:"Sweet Lemons 暂未确认周二营业，仅在收到店方确认后前往。以 13:00 左右高铁、13:50 出关估算。两个公园以短走为主。若晚 15 分钟，先跳过无印良品。若晚 30 分钟，缩短朗豪坊，保留铜锣湾两店。19:30 离开 DONKI，20:45 在尖沙咀码头候车。夜游后经红磡转罗湖，避免赶末班。出发前向 12367 确认续签条件和夜间网点，当晚签发无法保证。",stops:[...days[0].stops.slice(0,6),...[
   [
     "15:40–16:10",
     "轻松熊 · Sweet Lemons",
     "bear",
-    "15:00 下坡打车 · 预留 40 分钟",
-    "仅在确认开门后前往。回尖沙咀可上车处，打车到观塘开源道 72 号溢财中心，进 3 楼 303 室。电话 +852 2772 0773，WhatsApp +852 9411 3063。",
+    "14:55 尖东 → 钻石山 → 观塘 · 港铁约 45 分钟",
+    "从讯号山下坡，走约 5 分钟到尖东站 P3 口。屯马线往乌溪沙，在钻石山换观塘线往调景岭，观塘站下车。步行至开源道 72 号溢财中心 3 楼 303 室。出发前电话 +852 2772 0773 或 WhatsApp +852 9411 3063 确认。",
     "旧报道列周三至周六 12:00–20:00，周日及公众假期 14:00–19:00，休息日按月更新。12 月 29 日是周二，未查到当日营业公告。未获确认就选旺角店，避免白跑。",
     "香港观塘开源道72号溢财中心",
-    "askSweet callSweet lemon sweet news schedule",
+    "askSweet callSweet lemon sweet news schedule mtr hill",
     "Q",
     "观塘店周二未确认 · 先询问再出发",
     []
   ],
   [
-    "16:45–16:55",
-    "朗豪坊 · AEAE",
-    "cap",
-    "16:10 观塘线＋步行 · 约 35 分钟",
-    "观塘站乘观塘线往黄埔，在旺角站下车，按朗豪坊指示出站，到 5 楼 17 号铺找 aeae。",
-    "先试棒球帽或上衣，再去 6 楼。若买轻松熊花得久，缩短试衣时间。",
-    "香港旺角朗豪坊5楼17号铺aeae",
-    "aeae mtr",
-    "M",
-    "5 楼 17 号铺 · 试帽子和上衣",
-    []
-  ],
-  [
-    "16:55–17:10",
-    "LOG-ON · 找胶片机",
+    "16:50–17:10",
+    "朗豪坊 · LOG-ON",
     "camera",
-    "16:55 扶梯上 6 楼",
-    "到朗豪坊 6 楼 01、23 号铺，直接问店员胶片机和胶卷在哪个区域。",
+    "16:10 观塘线直达旺角 · 含步行 40 分钟",
+    "回观塘站坐观塘线往黄埔，旺角站下车。跟随朗豪坊标志入商场，直上 6 楼 01、23 号铺问胶片机和胶卷。",
     "出发前可致电 +852 2625 9025 问库存。看好机型、适用胶卷和电池，缺货就去楼上，不跨区找货。",
     "香港旺角朗豪坊 LOG-ON",
-    "camera",
+    "camera mtr",
     "M",
     "6 楼 01、23 号铺 · 先问库存",
     []
@@ -801,7 +934,7 @@ const eastDay={...days[0],hint:"观塘 Sweet Lemons 未确认周二营业。仅�
     "shop",
     "17:10 扶梯上 7 楼",
     "无印良品在 7 楼 08–12 号铺。买完目标商品，时间允许就上 8 楼搭长扶梯下到 4 楼，从高处看中庭。",
-    "17:20 下楼，步行去新香园。若晚了，无印良品和通天扶梯二选一。",
+    "补货和通天扶梯选一项。若买相机花得久，可直接去晚餐，17:20 前下楼。",
     "香港旺角朗豪坊无印良品",
     "muji",
     "M",
@@ -813,28 +946,41 @@ const eastDay={...days[0],hint:"观塘 Sweet Lemons 未确认周二营业。仅�
       ]
     ]
   ]
-],...days[0].stops.slice(10)]}
-
-const thumbDay={
- ...days[0],
- note:'出关先致电确认，16:15 离店去旺角',
- hint:'12 月 29 日是周二。Local Hong Kong 列 Thumbs Up 每天 13:00–20:00 营业，未取得当天店方确认。13:50 西九龙过关后，先打 +852 2759 2128 核实营业和门牌，再逛两个公园。若临休，选「旺角熊馆」，15:00 从讯号山直接去旺角。观塘两家和旺角店三选一。若晚点，先缩短铜锣湾购物。20:45 到尖沙咀码头，21:00 乘 HK1，22:00 返深。班次以当天为准。行前向 12367 确认续签条件，查好夜间签注点，不保证当场办妥。',
- links:'thumbTel thumbHours ticket mtr ferry hk1 port backup visa',
- stops:days[0].stops.map(s=>[...s])
-}
-{
- const s=thumbDay.stops
- s[3][5]='先核对车次，按到站后约 35–40 分钟通关估算。出关后打 +852 2759 2128 问「今天下午三点四十分左右开门吗？还是开源道 55 号 A 座 618 室吗？」临时休息就切换到旺角熊馆。'
- s[3][7]+=' thumbTel thumbHours'
- s[3][9]='办两地手续 · 出站先确认熊店营业'
- s[5][4]='从海防道过弥敦道，沿缅甸台上坡。看完讯号塔从原路下坡，在可停车处上车去观塘。'
- s[6]=['15:40–16:15','Thumbs Up · 轻松熊专门店','bear','15:00 下坡＋打车上楼 · 预留 40 分钟','打车到观塘开源道 55 号开联工业中心 A 座，乘电梯到 6 楼 618 室。留 35 分钟看轻松熊公仔、挂件和日用品，16:10 开始结账。','Local Hong Kong 12 月 19 日更新的资料列每日 13:00–20:00。12 月 29 日周二预计营业，未获店方当日确认。出发前打 +852 2759 2128 核实，别按旧攻略去骆驼漆大厦。若当天休息，切换旺角熊馆。已到观塘可先问附近 Sweet Lemons 是否营业。','香港观塘开源道55号开联工业中心A座','thumbTel thumbHours callSweet','Q','开联工业中心 A 座 6 楼 618 室',[['观塘站','香港观塘站B2出口'],['备选 · Sweet Lemons','香港观塘开源道72号溢财中心']]]
- Object.assign(s[7],{0:'16:55–17:10',3:'16:15 步行＋观塘线 · 预留 40 分钟',4:'下楼沿开源道往观塘站 B2 入口走，乘观塘线往黄埔，不用换车。在旺角站下车，跟朗豪坊指示走，上 5 楼 17 号铺。',5:'aeae 先试最想买的帽子或上衣。若乘车晚点，优先缩短无印良品，17:35 离开朗豪坊。',7:'mtr aeae'})
- Object.assign(s[8],{0:'17:10–17:25',3:'17:10 扶梯上 6 楼'})
- Object.assign(s[9],{0:'17:25–17:35',3:'17:25 扶梯上 7 楼',5:'只留 10 分钟，补货或搭通天扶梯二选一。17:35 下楼，走去新香园。'})
- Object.assign(s[10],{0:'17:45–18:10',3:'17:35 步行 · 约 10 分钟',5:'蛋牛治配奶茶，或点猪手面。若等位超过 5 分钟就外带，进站前吃完。18:10 动身过海。'})
- Object.assign(s[11],{0:'18:45–19:05',3:'18:10 荃湾线转港岛线 · 约 35 分钟',5:'先找目标款和尺码。若过海延误，白沙道和 Hollister 二选一。19:25 最迟离开铜锣湾，赶湾仔的天星小轮。'})
-}
+],...days[0].stops.slice(9)]}
+const thumbDay={...days[0],links:"thumbTel thumbHours "+days[0].links,hint:"Thumbs Up 资料列每日 13:00–20:00。西九龙过关后致电 +852 2759 2128 确认当日营业及门牌，临休可切换旺角。以 13:00 左右高铁、13:50 出关估算。两个公园以短走为主。若晚 15 分钟，先跳过无印良品。若晚 30 分钟，缩短朗豪坊，保留铜锣湾两店。19:30 离开 DONKI，20:45 在尖沙咀码头候车。夜游后经红磡转罗湖，避免赶末班。出发前向 12367 确认续签条件和夜间网点，当晚签发无法保证。",stops:[...days[0].stops.slice(0,3),[
+  "13:15–13:50",
+  "香港西九龙站 · 通关",
+  "rail",
+  "13:00 左右高铁 · 约 14–25 分钟",
+  "从深圳福田出发，暂以 13:15 抵达为例。到站后在站内依次办理内地出境和香港入境手续。",
+  "先核对车次，按到站后约 35–40 分钟通关估算。出关后打 +852 2759 2128 问「今天下午三点四十分左右开门吗？还是开源道 55 号 A 座 618 室吗？」临时休息就切换到旺角熊馆。",
+  "香港西九龙站",
+  "rail ticket mtr thumbTel thumbHours",
+  "W",
+  "办两地手续 · 出站先确认熊店营业",
+  []
+],...days[0].stops.slice(4,6),[
+  "15:40–16:10",
+  "Thumbs Up · 轻松熊专门店",
+  "bear",
+  "14:55 尖东 → 钻石山 → 观塘 · 港铁约 45 分钟",
+  "从讯号山下坡，走约 5 分钟到尖东站 P3 口。屯马线往乌溪沙，在钻石山换观塘线往调景岭，观塘站下车。从 B2 口往开源道 55 号开联工业中心走，乘电梯至 A 座 6 楼 618 室。看轻松熊公仔、挂件和日用品，16:05 开始结账。",
+  "Local Hong Kong 12 月 19 日更新的资料列每日 13:00–20:00。12 月 29 日周二预计营业，未获店方当日确认。出发前打 +852 2759 2128 核实，别按旧攻略去骆驼漆大厦。若当天休息，切换旺角熊馆。已到观塘可先问附近 Sweet Lemons 是否营业。",
+  "香港观塘开源道55号开联工业中心A座",
+  "thumbTel thumbHours callSweet mtr hill",
+  "Q",
+  "开联工业中心 A 座 6 楼 618 室",
+  [
+    [
+      "观塘站",
+      "香港观塘站B2出口"
+    ],
+    [
+      "备选 · Sweet Lemons",
+      "香港观塘开源道72号溢财中心"
+    ]
+  ]
+],...eastDay.stops.slice(7)]}
 </script><script>const ink='#214b50',red='#f06443',navy='#26576a',white='#fffdf2',sea='#a2dee0',grass='#a9d392',yellow='#ffbf55'
 const g=(x,y,s,a,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">'+a+'</g>'
 const path=(d,c,b='none',w=1,e='')=>'<path d="'+d+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'" '+e+'/>'
@@ -871,7 +1017,8 @@ const gift=rect(-41,-12,82,57,'#ee6c52',5)+rect(-49,-20,98,17,'#d84d35',4)+rect(
 const garden=g(-26,-1,3,tree)+g(23,4,2.2,tree)+rect(-40,15,80,10,'#bc7041',3)+rect(-38,1,76,10,'#db8c49',3)+line('M-32 24v16M32 24v16',ink,6)+g(27,-24,.84,bird)
 const cap=path('M-50 8Q-49 -42 -2 -43Q38 -42 44 9Z',navy,ink,3)+path('M-23 9Q-18 -45 -2 -42Q17 -40 22 9Z',white)+path('M-51 7Q-7 4 26 9Q70 13 69 28Q61 39 15 30L-47 21Z',red,ink,3)+dot(-2,-44,5,red)+g(0,-8,1,path('M-3 -6L5 -6L-3 1H5L-2 7',red,red,3))
 const bear=dot(-36,-26,20,'#814a27')+dot(36,-26,20,'#814a27')+dot(-36,-26,15,'#f9bc53')+dot(36,-26,15,'#f9bc53')+path('M-50 5C-49 -50 49 -50 50 5C52 52 -52 52 -50 5Z','#bf7944','#814a27',3)+dot(-25,3,4,'#3e2d21')+dot(25,3,4,'#3e2d21')+dot(0,12,13,white)+dot(0,7,4,'#3e2d21')+line('M0 10V14L-5 18M0 14L5 18','#3e2d21',2.5)
-const art={bear,cap,camera,gift,garden,rail,tram,peak,shop,pot,ferry,plane,bus,tower:g(0,30,.78,tower),castle:g(0,38,.8,castle),temple,bridge,hotel:g(0,10,.87,city),tea,pass,sun,night:g(0,11,.84,city)+dot(51,-48,14,yellow)+dot(-45,-41,2,white)+dot(-33,-58,3,white)}
+const groceries=g(0,0,0.94,g(-27,-17,1,rect(-17,-23,35,56,'#ed7249',5)+rect(-13,-16,27,5,white,2)+dot(0,3,9,yellow),-14)+g(22,-20,1,rect(-9,-27,18,14,navy,3)+rect(-13,-19,26,52,'#62ae90',6)+rect(-13,-7,26,22,white,3)+dot(0,4,7,red),9)+path('M-53 -3H53L43 43H-43Z',yellow,ink,3)+rect(-57,-8,114,12,ink,4)+many(6,i=>rect(-35+13*i,12,6,22,white,3))+line('M-34 0L0 -35L34 0',navy,7)+dot(-34,0,5,white)+dot(34,0,5,white))
+const art={groceries,bear,cap,camera,gift,garden,rail,tram,peak,shop,pot,ferry,plane,bus,tower:g(0,30,.78,tower),castle:g(0,38,.8,castle),temple,bridge,hotel:g(0,10,.87,city),tea,pass,sun,night:g(0,11,.84,city)+dot(51,-48,14,yellow)+dot(-45,-41,2,white)+dot(-33,-58,3,white)}
 function pic(name){
 let dark=name==='night',water=['bridge','ferry','sun','night'].includes(name)
 return '<svg viewBox="-85 -75 170 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">'+rect(-85,-75,170,150,dark?navy:name==='tea'?'#ffdfad':'#c4e8eb')+(dark?'':dot(47,-39,19,'#ffcf71')+rect(-81,-44,47,9,white,5)+rect(-66,-51,20,13,white,6))+path('M-90 25Q-35 5 0 28T90 17V80H-90Z',water?'#53b7c7':'#a8d596')+g(0,3,.94,art[name])+(water?g(38,49,.72,wave)+g(-43,59,.95,wave):g(-62,40,1.6,tree)+g(67,47,1.8,tree))+'</svg>'
@@ -912,19 +1059,19 @@ $('#listBtn').insertAdjacentHTML('afterbegin',icon('list'))
 ;['print','center','expand'].forEach(k=>$('#'+k).innerHTML=icon(k))
 $('#base').innerHTML=drawMap()
 const spots={
-A:[141,151,'宝安机场'],H:[305,213,'全季酒店'],P:[466,283,'深圳湾口岸'],
+L:[848,228,'罗湖口岸'],Z:[780,226,'紫荆城'],A:[141,151,'宝安机场'],H:[305,213,'全季酒店'],P:[466,283,'深圳湾口岸'],
 F:[708,189,'福田站'],W:[526,531,'西九龙'],R:[615,731,'湾仔'],B:[787,737,'铜锣湾'],M:[655,416,'旺角','up'],
 K:[668,615,'尖沙咀'],C:[490,718,'中环'],
 N:[443,435,'南昌'],X:[308,495,'欣澳'],D:[166,581,'迪士尼乐园'],
 Q:[789,480,'观塘'],O:[545,122,'华侨城'],Y:[634,239,'深圳湾公园'],S:[401,144,'后海','up']}
 function lodging(){
- return '<div class="stay"><b>全季酒店（深圳上梅林地铁站店）</b><p>福田区梅林路海康大厦 1 期 1 层。去福田站打车预留 35 分钟，另留 30 分钟安检候车。</p><a target="_blank" rel="noopener noreferrer" href="'+refs.ji[1]+'">门店详情</a></div>'
+ return '<div class="stay"><b>全季酒店（深圳上梅林地铁站店）</b><p>福田区梅林路海康大厦 1 期 1 层。坐 4 号线换 3 号线去福田站，预留 35 分钟，另留 30 分钟安检候车。</p><a target="_blank" rel="noopener noreferrer" href="'+refs.ji[1]+'">门店详情</a></div>'
 }
 spots.H=[547,218,'上梅林','up']
 const firstDay=days[0],routes=days.map(day=>day.stops.map(stop=>stop[8]))
 const plans={
  thumb:[thumbDay,'观塘 · 15:40 到店，常规营业 13:00–20:00','#thumbsup'],
- harbour:[firstDay,'W Plaza 3 楼 329 铺 · 15:30 逛轻松熊','#mongkok'],
+ harbour:[firstDay,'W Plaza 3 楼 329 铺 · 15:25 逛轻松熊','#mongkok'],
  east:[eastDay,'观塘 Sweet Lemons 周二未确认营业，先询问','#sweet']
 }
 function showPlan(key){
@@ -940,14 +1087,14 @@ function choosePlan(key){
 }
 
 const curves={WM:'Q568 417',MB:'Q796 540',CK:'Q559 652',AH:'Q176 210',HF:'Q520 103',FW:'C776 301 491 329',WK:'Q574 607',KR:'Q618 665',RB:'Q688 680',BC:'Q624 831',CV:'Q414 820',CM:'C465 625 732 613',MK:'Q579 503',WQ:'Q621 594',QT:'Q844 428',TB:'Q916 628',KP:'C428 585 350 404',PH:'Q400 205',WN:'Q454 515',NX:'Q382 408',XD:'Q293 555',DP:'C212 385 356 407',HO:'Q420 80',OY:'Q615 128',YS:'Q491 246'}
-Object.assign(curves,{KQ:"Q817 603",QM:"Q738 397",AH:'Q300 310',HF:'Q631 260',PH:'Q509 274',HO:'Q476 148'})
+Object.assign(curves,{HZ:"Q682 116",KL:"C968 531 863 369",LH:"Q671 317",DN:"Q291 523",NL:"C499 330 890 420",KQ:"Q817 603",QM:"Q738 397",AH:'Q300 310',HF:'Q631 260',PH:'Q509 274',HO:'Q476 148'})
 let d=0,m=$('#map'),stage=$('#stage'),dlg=$('dialog'),zoom=1,dx=0,dy=0,drag=null,showPath=true,groups={}
 function mapDay(){
 groups={}
 $('#toggle').hidden=routes[d].length<2
 routes[d].forEach((code,i)=>{if(!groups[code])groups[code]=[];groups[code].push(i)})
 const region=(x,y,c,e)=>'<div class="region" style="left:'+x+'%;top:'+y+'%">'+c+'<small>'+e+'</small></div>'
-$('#pins').innerHTML=region(68,10,'深圳','SHENZHEN')+region(d===0&&days[0]!==firstDay?85:88,d===0&&days[0]!==firstDay?36:45,'香港','HONG KONG')+Object.keys(groups).map((k,i)=>{
+$('#pins').innerHTML=region(68,10,'深圳','SHENZHEN')+region(d===0&&days[0]!==firstDay?85:88,d===0&&days[0]!==firstDay?42:45,'香港','HONG KONG')+Object.keys(groups).map((k,i)=>{
 let [x,y,t,u]=spots[k]
 return '<button class="pin '+(u||'')+'" style="left:'+x/10+'%;top:'+y/8.6+'%" data-key="'+k+'" aria-label="'+t+'，查看行程"><b>'+(groups[k][0]+1)+'</b><span>'+t+'</span></button>'}).join('')
 let trail=''
@@ -983,16 +1130,22 @@ m.onpointermove=e=>{if(drag){dx=e.clientX+drag[0];dy=e.clientY+drag[1];layout()}
 m.onpointerup=m.onpointercancel=()=>drag=null
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(layout).observe(m);else window.addEventListener('resize',layout)
 function links(s){return s?'<div class="links">'+s.split(' ').map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+refs[k][1]+'">'+refs[k][0]+'</a>').join('')+'</div>':''}
+function gotoDay(k){
+ const hash=k===0?Object.values(plans).find(p=>p[0]===days[0])[2]:['','#dec30','#dec31','#jan1'][k]
+ try{history.replaceState(null,'',hash)}catch{}
+ render(k)
+ window.scrollTo(0,0)
+}
 function render(k){
 d=k;let day=days[k];$('#plans').hidden=k!==0
 $('nav').innerHTML=days.map((a,i)=>'<button aria-pressed="'+(i===d)+'" class="'+(i===d?'on':'')+'"><b>'+a.date+'</b>'+a.short+'</button>').join('')
-document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>{render(i);window.scrollTo(0,0)})
+document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>{gotoDay(i)})
 $('#title').textContent=day.title;$('#day').textContent='DAY 0'+(d+1)
 $('#tip').innerHTML=icon('warn',17)+day.note+icon('chev',16)
 $('#planSummary').onclick=()=>stopAt(6)
 $('#tip').onclick=()=>modal('行前提醒','<p>'+day.hint+'</p>'+links(day.links))
 $('#timeline').innerHTML=day.stops.map(([time,name,picName,way],i)=>(i?'<div class="between">'+trans(way)+way+'</div>':'')+'<button class="row" data-i="'+i+'"><span class="no">'+(i+1)+'</span><span class="mini">'+pic(picName)+'</span><span><span class="time">'+time+'</span><strong>'+name+'</strong><span class="extra">'+day.stops[i][9]+'</span></span>'+icon('chev')+'</button>').join('')+'<button class="foot">'+(d===3?'回到第一天':'下一天 · '+days[d+1].short)+icon('chev')+'</button>'
-$('.foot').onclick=()=>{render((d+1)%4);window.scrollTo(0,0)}
+$('.foot').onclick=()=>{gotoDay((d+1)%4)}
 if(day.blank) $('.foot').insertAdjacentHTML('beforebegin','<div class="openTime"><b>'+day.blank[0]+'</b><p>'+day.blank[1]+'</p></div>')
 $('#timeline').scrollTop=0
 mapDay()
@@ -1017,18 +1170,25 @@ modal(name,'<h3>'+way+'</h3><p>'+go+'</p><p>'+what+'</p><div class="links"><a cl
 $('#detail').onclick=e=>{let b=e.target.closest('[data-stop]');if(b)stopAt(Number(b.dataset.stop))}
 $('#close').onclick=()=>{if(dlg.close)dlg.close();else{dlg.removeAttribute('open');mark(-1)}};dlg.onclose=()=>mark(-1)
 dlg.onclick=e=>{if(e.target===dlg)$('#close').click()}
-const tasks=['核对全季分店地址、寄存行李与深夜入住','向 12367 确认两次赴港签注安排，查两处夜间智能签注点','订 29 日和 30 日福田至香港西九龙车票，核对检票时间','确认湾仔至尖沙咀的天星小轮和 HK1 夜游班次','确认 29 日晚返深方案，准备皇岗油尖线备选','29 日返深后核对次日赴港签注已生效','确认乐园预约、演出时间和散场后的返深车票','31 日提前查询海岸城牛肉火锅等位情况','核对元旦 20:15 航班、航站楼和行李寄存','朗豪坊先查库存，5 楼 AEAE、6 楼 LOG-ON、7 楼无印良品','先问 Thumbs Up 周二营业及门牌，电话 +852 2759 2128','时代广场 PUMA 可选，先核实门店与楼层']
-let checks=[];try{checks=JSON.parse(localStorage.bayTasksMeilin||'[]')}catch{}
+const tasks=['核对全季分店地址、寄存行李与深夜入住','向 12367 确认两次赴港签注安排，查两处夜间智能签注点','订 29 日和 30 日福田至香港西九龙车票，核对检票时间','确认中环至尖沙咀的天星小轮和 HK1 夜游班次','核对红磡往罗湖列车和夜间签注点，备好皇岗油尖线','29 日返深后核对次日赴港签注已生效','确认乐园预约、演出时间和散场后的返深车票','31 日提前查询海岸城牛肉火锅等位情况','核对元旦 20:15 航班、航站楼和行李寄存','朗豪坊 6 楼 LOG-ON、7 楼无印良品，先问胶片机库存','先问 Thumbs Up 周二营业及门牌，电话 +852 2759 2128','铜锣湾先逛希慎广场 lululemon，再去名珠城 DONKI','提前问紫荆城元旦营业情况，0755-83228803']
+let checks=[];try{checks=JSON.parse(localStorage.bayTasksMetro||'[]')}catch{}
 $('#listBtn').onclick=()=>{
-modal('出行清单',lodging()+tasks.map((t,i)=>'<label class="check"><input type="checkbox" '+(checks[i]?'checked':'')+'>'+t+'</label>').join('')+'<p class="hint">勾选保存在本机浏览器。车次与演出均为计划时间，未代订。手绘地图按片区分组，实际位置请用详情内的地图搜索核对。</p>'+links('thumbTel thumbHours bear askBear askSweet lemon ticket mtr ferry visa port backup hk1 park aeae camera muji sweet'),'','2026.12.29 — 2027.01.01')
-document.querySelectorAll('.check input').forEach((el,i)=>el.onchange=()=>{checks[i]=el.checked;try{localStorage.bayTasksMeilin=JSON.stringify(checks)}catch{}})
+modal('出行清单',lodging()+tasks.map((t,i)=>'<label class="check"><input type="checkbox" '+(checks[i]?'checked':'')+'>'+t+'</label>').join('')+'<p class="hint">勾选保存在本机浏览器。车次与演出均为计划时间，未代订。手绘地图按片区分组，实际位置请用详情内的地图搜索核对。</p>'+links('thumbTel thumbHours bear askBear askSweet lemon ticket mtr ferry visa port backup hk1 park lulu donki camera muji sweet lo crossing marketTel market t3'),'','2026.12.29 — 2027.01.01')
+document.querySelectorAll('.check input').forEach((el,i)=>el.onchange=()=>{checks[i]=el.checked;try{localStorage.bayTasksMetro=JSON.stringify(checks)}catch{}})
 }
 function paper(){ $('#paper').innerHTML=days.map((a,i)=>'<section><h2>'+a.date+' '+a.week+'　'+a.title+(i===0?(a===thumbDay?' · 观塘 Thumbs Up':a===eastDay?' · 观塘 Sweet Lemons':' · 旺角鬆弛熊館'):'')+'</h2><p>'+a.hint+'</p>'+(a.blank?'<p>'+a.blank.join(' · ')+'</p>':'')+a.stops.map(s=>'<p><b>'+s[0]+'　'+s[1]+'　'+s[3]+'</b><br>'+s[4]+s[5]+'</p>').join('')+'</section>').join('')
 }
 $('#print').onclick=()=>{paper();window.print()}
 window.addEventListener('beforeprint',paper)
 document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>choosePlan(b.dataset.plan))
-showPlan(Object.keys(plans).find(k=>plans[k][2]===location.hash)||'thumb')
+function openLink(){
+ const index=['','#dec30','#dec31','#jan1'].indexOf(location.hash)
+ showPlan(Object.keys(plans).find(k=>plans[k][2]===location.hash)||'thumb')
+ if(dlg.open)$('#close').click()
+ render(index>0?index:0)
+ window.scrollTo?.(0,0)
+}
+openLink()
 paper()
-render(0)
+window.addEventListener('hashchange',openLink)
 </script></body></html>
